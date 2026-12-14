@@ -19,22 +19,24 @@ public:
 };
 */
 
+
+
 class Solution {
 public:
-    Node* clone(Node* root,unordered_map<Node*,Node*>& mymap) {
-        if(mymap[root]) return mymap[root];
-        Node* newNode=new Node(root->val);
-        cout<<newNode->val;
-        mymap[root]=newNode;
-        for(auto neg : root->neighbors){
-            newNode->neighbors.push_back(clone(neg,mymap));
+    Node* copyNodes(Node* node,unordered_map<Node*,Node*>&nodeMap){
+        if(nodeMap[node]) {
+            return nodeMap[node];
         }
-        return newNode;
+        Node* copyNode=new Node(node->val);
+        nodeMap[node]=copyNode;
+        for(auto neg : node->neighbors){
+            copyNode->neighbors.push_back(copyNodes(neg,nodeMap));
+        }
+        return copyNode;
     }
     Node* cloneGraph(Node* node) {
         if(!node) return node;
-        unordered_map<Node*,Node*> mymap;
-        
-        return clone(node,mymap);
+        unordered_map<Node*,Node*> nodeMap;
+        return copyNodes(node,nodeMap);
     }
 };
