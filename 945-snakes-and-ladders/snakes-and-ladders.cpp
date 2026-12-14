@@ -1,11 +1,16 @@
 class Solution {
 public:
-pair<int, int> numToRowCol(int num, int n) {
-    int div = (num - 1) / n;      // rows up from the bottom
-    int rem = (num - 1) % n;
-    int row = n - 1 - div;
-    int col = (div % 2 == 0) ? rem : n - 1 - rem;  // even: left→right, odd: right→left
-    return {row, col};
+    pair<int, int> numToRowCol(int num, int n) {
+    int div=(num-1)/n;
+    int rem=(num-1)%n;
+    int row=n-div-1;
+    int col=0;
+    if(div%2==0){
+        col=rem;
+    }else{
+        col=n-rem-1;
+    }
+    return {row,col};
 }
 
     int snakesAndLadders(vector<vector<int>>& board) {
