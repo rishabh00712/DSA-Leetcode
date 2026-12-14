@@ -1,15 +1,10 @@
 class Solution {
 public:
-    pair<int, int> numToRowCol(int num, int n) {
-    int quot = (num - 1) / n;
+pair<int, int> numToRowCol(int num, int n) {
+    int div = (num - 1) / n;      // rows up from the bottom
     int rem = (num - 1) % n;
-    int row = n - 1 - quot;
-    int col;
-    if (quot % 2 == 0) {
-        col = rem;
-    } else {
-        col = n - 1 - rem;
-    }
+    int row = n - 1 - div;
+    int col = (div % 2 == 0) ? rem : n - 1 - rem;  // even: left→right, odd: right→left
     return {row, col};
 }
 
