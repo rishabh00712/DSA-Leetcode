@@ -6,7 +6,6 @@ public:
         vis[curCor]=1;
         for(auto nextCor : corGraph[curCor]){
             if(!courseTraversal(corGraph,nextCor,vis)) {
-                vis[curCor]=0;
                 return false;
             }
         }
