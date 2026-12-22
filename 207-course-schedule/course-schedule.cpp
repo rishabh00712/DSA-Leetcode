@@ -1,64 +1,29 @@
 class Solution {
 public:
-//let 1 means all good and 2 means bad
-    bool checkLoop(vector<vector<int>>& graph,int i,vector<int>& visited){
-        if(visited[i]==1){
-            return true;
-        }
-        if(visited[i]==2){
-            return false;
-        }
-        visited[i]=2;
-        for(int index : graph[i]){
-            
-            if(!checkLoop(graph,index,visited)){
+    bool courseTraversal(vector<vector<int>>& corGraph,int curCor,vector<int>& vis){
+        if(vis[curCor]==1) return false;
+        if(vis[curCor]==2) return true;
+        vis[curCor]=1;
+        for(auto nextCor : corGraph[curCor]){
+            if(!courseTraversal(corGraph,nextCor,vis)) {
+                vis[curCor]=0;
                 return false;
             }
         }
-        visited[i]=1;
+        vis[curCor]=2;
         return true;
     }
-
-    // bool checkLoop(vector<vector<int>>& graph,int course,unordered_set<int>& store){
-    //     // cout<<course<<endl;
-    //     if(store.find(course)!=store.end()){
-           
-    //         return false;
-    //     }
-    //     store.insert(course);
-    //     for(int comCourse: graph[course]){
-            
-    //         bool canTake=checkLoop(graph,comCourse,store);
-    //         if(!canTake) return false;
-            
-    //     }
-    //     store.erase(course);
-    //     return true;
-    // }
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
-        vector<vector<int>> graph(numCourses);
-        for(auto prerequisite : prerequisites){
-            int firstCourse=prerequisite[0];
-            int secondCourse=prerequisite[1];
-           
-            graph[firstCourse].push_back(secondCourse);
-            
+        vector<int> vis(numCourses,0);
+        vector<vector<int>> corGraph(numCourses+1);
+        for(auto cours : prerequisites){
+            int first=cours[0];
+            int second=cours[1];
+            corGraph[first].push_back(second);
         }
-        vector<int> visited(numCourses,0);
-        unordered_set<int> vis;
         for(int i=0;i<numCourses;i++){
-            
-            if(visited[i]!=1){
-                bool temp=false;
-                temp=checkLoop(graph,i,visited);
-                if(!temp){
-                    return false;
-                }
-            }
-            
-            
+            if(!courseTraversal(corGraph,i,vis)) return false;
         }
         return true;
     }
 };
-auto init = atexit([]() { ofstream("display_runtime.txt") << "0"; });
